@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PublicListings | Bundaberg Rural Real Estate</title>
+    
+    <!-- CDNs -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Babel for in-browser JSX compilation -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              serif: ['Merriweather', 'serif'],
+              sans: ['Inter', 'sans-serif'],
+            },
+            colors: {
+              barn: {
+                50: '#fdf2f2',
+                100: '#fde3e3',
+                200: '#fbd0d0',
+                300: '#f6abab',
+                400: '#ef7a7a',
+                500: '#e54d4d',
+                600: '#d12a2a',
+                700: '#b01e1e', // Base barn red
+                800: '#911d1d',
+                900: '#781e1e',
+              },
+              field: {
+                50: '#fbf9f0',
+                100: '#f6f2db',
+                200: '#ede2b8',
+                300: '#e2cd8c',
+                400: '#d6b660',
+                500: '#cc9f3f', // Wheat/Gold
+                600: '#af7f30',
+                700: '#8c5f29',
+                800: '#734d27',
+                900: '#614025',
+              },
+              earth: {
+                50: '#f5f5f4',
+                100: '#e7e5e4',
+                200: '#d6d3d1',
+                300: '#a8a29e',
+                400: '#78716c',
+                500: '#57534e',
+                600: '#44403c',
+                700: '#292524',
+                800: '#1c1917',
+                900: '#0c0a09',
+              }
+            }
+          }
+        }
+      }
+    </script>
+
+    <!-- Custom CSS -->
+    <style>
+      /* Gentle fade in for images */
+      .fade-in {
+        animation: fadeIn 1s ease-in-out;
+      }
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      /* Textured background utility */
+      .bg-texture-paper {
+        background-color: #fbf9f0;
+        background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%238c5f29' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+      }
+      .masonry-grid {
+        column-count: 1;
+        column-gap: 1.5rem;
+      }
+      @media (min-width: 640px) {
+        .masonry-grid { column-count: 2; }
+      }
+      @media (min-width: 1024px) {
+        .masonry-grid { column-count: 3; }
+      }
+      .break-inside-avoid {
+        break-inside: avoid;
+      }
+    </style>
+
+    <!-- Import Map -->
+    <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@18.2.0",
+        "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
+        "@google/genai": "https://esm.sh/@google/genai@0.1.0"
+      }
+    }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!-- Main Application Script -->
+    <script type="text/babel" data-type="module">
+      import React, { useState, useEffect, useRef } from "react";
+      import { createRoot } from "react-dom/client";
+      import { GoogleGenAI } from "@google/genai";
+
+      // --- Browser Polyfill for Process.env ---
+      // In a real build environment, this is injected by the bundler.
+      if (typeof process === 'undefined') {
+        window.process = { env: { API_KEY: '' } }; // Add API Key here if running locally
+      }
+
+      // --- Configuration & Types ---
+
+      const API_KEY = process.env.API_KEY;
+      
+      // Initialize AI with safety check
+      let ai;
+      try {
+        ai = new GoogleGenAI({ apiKey: API_KEY || "dummy_key" });
+      } catch (e) {
+        console.warn("AI Client init failed (likely missing key)");
+      }
+
+      type ViewState = 'home' | 'buy' | 'sell' | 'experts' | 'insights' | 'contact';
+
+      type Property = {
+        id: number;
+        title: string;
+        price: string;
+        priceValue: number;
+        acres: number;
+        features: string[];
+        type: "Farm" | "Orchard" | "Coastal" | "Acreage";
+        description: string;
+        imagePrompt: string;
+        address: string;
+      };
+
+      type Article = {
+        id: number;
+        title: string;
+        date: string;
+        category: string;
+        excerpt: string;
+        imagePrompt: string;
+      };
+
+      // --- Mock Data ---
+
+      const PROPERTIES: Property[] = [
+        {
+          id: 1,
+          title: "The Old Mill Station",
+          price: "$1,250,000",
+          priceValue: 1250000,
+          acres: 150,
+          features: ["Cane Fields", "Historic Barn", "Creek Frontage"],
+          type: "Farm",
+          description: "A piece of Bundaberg history. Rolling cane fields meet the Burnett River. Includes a fully restored 1920s homestead and active cane production contracts.",
+          imagePrompt: "Aerial view of a lush green sugarcane farm in Bundaberg Queensland at golden hour, red soil, tractors in distance, highly detailed, rustic style",
+          address: "452 River Road, South Kolan"
+        },
+        {
+          id: 2,
+          title: "Macadamia Heights",
+          price: "$890,000",
+          priceValue: 890000,
+          acres: 25,
+          features: ["Mature Orchard", "Shedding", "3 Bed Homestead"],
+          type: "Orchard",
+          description: "Productive macadamia orchard with a renovated Queenslander homestead. 2,000 trees in peak production with automated irrigation systems.",
+          imagePrompt: "Rows of macadamia nut trees in an orchard, Bundaberg, red volcanic soil, sunny australian afternoon, farm shed in background",
+          address: "88 Nutgrove Lane, Sharon"
+        },
+        {
+          id: 3,
+          title: "Bargara Coastal Acreage",
+          price: "$1,450,000",
+          priceValue: 1450000,
+          acres: 12,
+          features: ["Ocean Breeze", "Modern Build", "Paddock"],
+          type: "Coastal",
+          description: "Where the country meets the coast. Rare acreage just minutes from Bargara Beach. Architecturally designed home with horse paddocks.",
+          imagePrompt: "Australian coastal rural property, modern farmhouse architecture, tall grass, dunes in background, blue sky, bright and airy",
+          address: "12 Sandy Track, Bargara"
+        },
+        {
+          id: 4,
+          title: "Red Soil Retreat",
+          price: "$675,000",
+          priceValue: 675000,
+          acres: 5,
+          features: ["Hobby Farm", "Dam", "Fenced"],
+          type: "Acreage",
+          description: "Perfect for the hobby farmer. Rich volcanic soil and established fruit trees. Cozy 2-bedroom cottage with wide wrap-around verandahs.",
+          imagePrompt: "Small hobby farm cottage with a wrap-around verandah, vegetable gardens, red dirt path, australian native flowers",
+          address: "23 Volcanic Rise, Hummock"
+        },
+        {
+          id: 5,
+          title: "Burnett River Grazing",
+          price: "$2,100,000",
+          priceValue: 2100000,
+          acres: 400,
+          features: ["Cattle Yards", "River Access", "Water License"],
+          type: "Farm",
+          description: "Prime grazing land with extensive river frontage and secure water allocation. heavy carrying capacity with improved pastures.",
+          imagePrompt: "Cattle grazing on green pasture next to a wide river in Queensland, eucalyptus trees, sunset lighting, cinematic landscape",
+          address: "101 Cattle Drive, Bucca"
+        },
+        {
+          id: 6,
+          title: "Sunnyvale Citrus",
+          price: "$950,000",
+          priceValue: 950000,
+          acres: 40,
+          features: ["Lemon & Lime", "Packing Shed", "Solar"],
+          type: "Orchard",
+          description: "Established citrus orchard in full production. Excellent income potential with established distribution channels and packing infrastructure.",
+          imagePrompt: "Close up of citrus trees laden with fruit, sunny orchard, farm equipment, bright yellow and green colors",
+          address: "55 Lemon Grove Rd, Wallaville"
+        },
+      ];
+
+      const ARTICLES: Article[] = [
+        {
+          id: 1,
+          title: "Water Allocation 2024: What Buyers Need to Know",
+          date: "Oct 12, 2024",
+          category: "Market Trends",
+          excerpt: "With the Paradise Dam restoration works confirmed, water security in the Burnett region is shifting. We analyze the impact on irrigation license values.",
+          imagePrompt: "Wide river flowing through Australian farmland, irrigation equipment spraying water, sun lens flare, agricultural technology"
+        },
+        {
+          id: 2,
+          title: "Cane vs. Macadamias: An ROI Comparison",
+          date: "Sep 28, 2024",
+          category: "Agri-Business",
+          excerpt: "As more traditional cane farms convert to tree crops, we look at the setup costs versus long-term yield for Bundaberg's two biggest exports.",
+          imagePrompt: "Split image, half sugar cane field, half macadamia tree, red soil, high contrast, agricultural analysis concept"
+        },
+        {
+          id: 3,
+          title: "The Rise of Lifestyle Acreage in 4670",
+          date: "Sep 15, 2024",
+          category: "Lifestyle",
+          excerpt: "Post-pandemic migration has seen a 40% surge in demand for 5-10 acre plots. Here is what city buyers are looking for in a rural retreat.",
+          imagePrompt: "Happy family walking through tall grass on a rural property, sunset, Australian gum trees, lens flare, lifestyle photography"
+        }
+      ];
+
+      // --- Icons (SVG) ---
+
+      const IconSearch = () => (<svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>);
+      const IconMapPin = () => (<svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>);
+      const IconPhone = () => (<svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>);
+      const IconMenu = () => (<svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" /></svg>);
+      const IconX = () => (<svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>);
+      const IconArrowRight = () => (<svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>);
+      const IconCheck = () => (<svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>);
+      const IconBaby = () => (<svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" /></svg>);
+
+      // --- Custom Hook for AI Images with Caching ---
+
+      // Global cache to persist images between view changes
+      const imageCache = new Map();
+
+      const useGeneratedImage = (prompt, aspectRatio = "4:3") => {
+        const [imageUrl, setImageUrl] = useState(null);
+        const [loading, setLoading] = useState(false);
+        const hasFetched = useRef(false);
+
+        useEffect(() => {
+          // Check cache first
+          const cacheKey = `${prompt}-${aspectRatio}`;
+          if (imageCache.has(cacheKey)) {
+            setImageUrl(imageCache.get(cacheKey));
+            return;
+          }
+
+          if (hasFetched.current) return;
+          hasFetched.current = true;
+          
+          if (!API_KEY) {
+            console.warn("No API Key found. Skipping image generation.");
+            return;
+          }
+
+          const fetchImage = async () => {
+            setLoading(true);
+            try {
+              const response = await ai.models.generateContent({
+                model: 'gemini-2.5-flash-image',
+                contents: { parts: [{ text: prompt }] },
+                config: {
+                  imageConfig: {
+                    aspectRatio: aspectRatio
+                  }
+                }
+              });
+              
+              for (const part of response.candidates[0].content.parts) {
+                if (part.inlineData) {
+                  const url = `data:image/png;base64,${part.inlineData.data}`;
+                  setImageUrl(url);
+                  imageCache.set(cacheKey, url); // Store in cache
+                  break;
+                }
+              }
+            } catch (error) {
+              console.error("Failed to generate image:", error);
+            } finally {
+              setLoading(false);
+            }
+          };
+
+          fetchImage();
+        }, [prompt, aspectRatio]);
+
+        return { imageUrl, loading };
+      };
+
+      // --- Shared Components ---
+
+      const NavBar = ({ setView, currentView, toggleModal }) => {
+        const navLinkClass = (view) => 
+          `cursor-pointer font-medium transition-colors ${currentView === view ? 'text-barn-700 font-bold' : 'text-earth-600 hover:text-barn-700'}`;
+
+        return (
+          <nav className="bg-white/90 backdrop-blur-md sticky top-0 z-50 border-b border-field-200">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex justify-between h-20 items-center">
+                <div className="flex items-center gap-2 cursor-pointer" onClick={() => setView('home')}>
+                  <div className="w-8 h-8 bg-barn-700 rounded-sm flex items-center justify-center text-white font-serif font-bold text-xl">P</div>
+                  <div className="flex flex-col">
+                    <span className="font-serif font-bold text-barn-900 text-xl leading-none">PublicListings</span>
+                    <span className="text-earth-500 text-xs tracking-widest uppercase">Bundaberg</span>
+                  </div>
+                </div>
+                <div className="hidden md:flex space-x-8 items-center">
+                  <a onClick={() => setView('buy')} className={navLinkClass('buy')}>Buy</a>
+                  <a onClick={() => setView('sell')} className={navLinkClass('sell')}>Sell</a>
+                  <a onClick={() => setView('experts')} className={navLinkClass('experts')}>Rural Experts</a>
+                  <a onClick={() => setView('insights')} className={navLinkClass('insights')}>Market Insights</a>
+                  <button 
+                    onClick={toggleModal}
+                    className="bg-barn-700 text-white px-5 py-2.5 rounded hover:bg-barn-800 transition-colors shadow-sm font-medium"
+                  >
+                    Contact Us
+                  </button>
+                </div>
+                <div className="md:hidden text-earth-600">
+                  <IconMenu />
+                </div>
+              </div>
+            </div>
+          </nav>
+        );
+      };
+
+      const PropertyCard = ({ property }) => {
+        const { imageUrl, loading } = useGeneratedImage(property.imagePrompt);
+
+        return (
+          <div className="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden break-inside-avoid mb-6 flex flex-col group border border-field-200">
+            <div className="relative h-64 bg-earth-100 overflow-hidden">
+              {imageUrl ? (
+                <img 
+                  src={imageUrl} 
+                  alt={property.title} 
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 animate__animated animate__fadeIn"
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center bg-field-100 text-field-400">
+                  {loading ? <span className="animate-pulse">Loading View...</span> : <span>Image Unavailable</span>}
+                </div>
+              )}
+              <div className="absolute top-4 left-4 bg-white/90 backdrop-blur text-barn-800 text-xs font-bold px-3 py-1 rounded-sm uppercase tracking-wide">
+                {property.type}
+              </div>
+            </div>
+            <div className="p-6">
+              <div className="flex justify-between items-start mb-2">
+                <h3 className="text-xl font-serif font-bold text-earth-900 group-hover:text-barn-700 transition-colors">
+                  {property.title}
+                </h3>
+              </div>
+              <p className="text-barn-700 font-bold text-lg mb-1">{property.price}</p>
+              <p className="text-earth-400 text-xs uppercase tracking-wide mb-4">{property.address}</p>
+              
+              <div className="flex items-center text-earth-500 text-sm mb-4 space-x-4 border-b border-field-100 pb-4">
+                <div className="flex items-center"><span className="font-semibold text-earth-700 mr-1">{property.acres}</span> Acres</div>
+                <div className="w-1 h-1 bg-earth-300 rounded-full"></div>
+                <div className="flex items-center"><IconMapPin /> <span className="ml-1">Bundaberg Region</span></div>
+              </div>
+
+              <p className="text-earth-600 text-sm line-clamp-2 mb-4 leading-relaxed">
+                {property.description}
+              </p>
+
+              <div className="flex flex-wrap gap-2 mb-6">
+                {property.features.slice(0,2).map((feat, i) => (
+             
